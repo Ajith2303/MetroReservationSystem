@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Form</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Booking Form</h1>
+
+    <form th:action="@{/saveBooking}" th:object="${booking}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+
+        <label>Passenger Name:</label>
+        <input type="text" th:field="*{name}" required/>
+
+        <label>From Station:</label>
+        <select id="fromStation" th:field="*{fromLocation}" required>
+            <option value="" disabled selected>Select station</option>
+            <option th:each="route : ${routes}" th:value="${route}" th:text="${route}"></option>
+        </select>
+
+        <label>To Station:</label>
+        <select id="toStation" th:field="*{toLocation}" required>
+            <option value="" disabled selected>Select station</option>
+            <option th:each="route : ${routes}" th:value="${route}" th:text="${route}"></option>
+        </select>
+
+        <label>Price (₹):</label>
+        <input type="text" id="ticketPrice" th:field="*{price}" readonly/>
+
+<div class="form-buttons">
+    <button type="submit" class="btn btn-primary">Save</button>
+    <button type="button" class="btn btn-secondary">Cancel</button>
+</div>
+
+       
+    </form>
+</div>
+
+<!-- ✅ JavaScript for auto fare calculation -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const from = document.getElementById("fromStation");
+        const to = document.getElementById("toStation");
+        const priceInput = document.getElementById("ticketPrice");
+
+        function updateFare() {
+            if (from.value && to.value && from.value !== to.value) {
+                priceInput.value = 10;  // Flat fare ₹10
+            } else {
+                priceInput.value = 0;   // Same station → 0
+            }
+        }
+
+        from.addEventListener("change", updateFare);
+        to.addEventListener("change", updateFare);
+    });
+</script>
+
+</body>
+</html>

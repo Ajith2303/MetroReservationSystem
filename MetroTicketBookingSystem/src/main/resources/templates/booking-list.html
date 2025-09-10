@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>Booking List</h1>
+
+    <a href="/showNewBookingForm" class="btn">+ Add New Booking</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Passenger Name</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Price (₹)</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="booking : ${listBookings}">
+            <td th:text="${booking.id}"></td>
+            <td th:text="${booking.name}"></td>
+            <td th:text="${booking.fromLocation}"></td>
+            <td th:text="${booking.toLocation}"></td>
+            <td th:text="${booking.price}"></td>
+            <td>
+                <a th:href="@{/showFormForUpdate/{id}(id=${booking.id})}" class="btn btn-update">Update</a>
+                <a th:href="@{/deleteBooking/{id}(id=${booking.id})}" class="btn btn-delete"
+                   onclick="return confirm('Are you sure to delete this booking?')">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="/" class="btn btn-cancel">Back to Home</a>
+</div>
+</body>
+</html>
